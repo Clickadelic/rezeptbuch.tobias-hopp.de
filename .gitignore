@@ -5,6 +5,7 @@
 .env.production
 .env.*
 !.env.example
+.app-version
 .phpactor.json
 .phpunit.result.cache
 /.fleet

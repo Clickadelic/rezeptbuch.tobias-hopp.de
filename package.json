@@ -9,6 +9,7 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "dev-all": "concurrently \"php artisan serve\" \"npm run dev\"",
+        "version:sync": "node scripts/version.mjs sync",
         "ziggy": "php artisan ziggy:generate"
     },
     "devDependencies": {

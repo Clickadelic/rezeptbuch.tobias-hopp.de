@@ -1,5 +1,8 @@
 # Toby's Rezeptbuch
 
+<!-- version-badge:start -->
+<!-- version-badge:end -->
+
 <img src="Screenshot-2025-10-29-233234.png" width="300" height="auto" alt="Rezeptbuch Vorschaue" />
 
 ## Description
@@ -11,8 +14,9 @@ Every user has a it's own dashboard where receipes can be maintained.
 
 ## Production version
 
-Set the GitHub Actions variable `VITE_APP_VERSION` to the version without a
-leading `v` before pushing to `prod`. The deployment embeds that value in the
-build and displays it in the site footer. Update the variable manually for
-each new version.
+Set `VITE_APP_VERSION` in your local `.env` without a leading `v`. Before
+committing and pushing to `prod`, run `npm run version:sync` and commit the
+updated `VERSION` file. The deployment uses this version for the site footer
+and updates the badge on the `prod` branch after a successful deployment.
+The default branch's README is not updated automatically.
 

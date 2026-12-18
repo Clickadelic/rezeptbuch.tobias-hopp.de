@@ -15,7 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
-    'version' => env('APP_VERSION', env('VITE_APP_VERSION')),
+    'version' => is_file(base_path('.app-version'))
+        ? trim(file_get_contents(base_path('.app-version')))
+        : env('APP_VERSION', env('VITE_APP_VERSION')),
 
     /*
     |--------------------------------------------------------------------------

@@ -9,3 +9,10 @@ Ingredients are registered globally and can be used by every user.
 
 Every user has a it's own dashboard where receipes can be maintained.
 
+## Production version
+
+Set the GitHub Actions variable `VITE_APP_VERSION` to the version without a
+leading `v` before pushing to `prod`. The deployment embeds that value in the
+build and displays it in the site footer. Update the variable manually for
+each new version.
+

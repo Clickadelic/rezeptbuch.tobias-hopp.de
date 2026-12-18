@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   NODE_VERSION: "20"
@@ -24,30 +24,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set application version
-        shell: bash
-        env:
-          VITE_APP_VERSION: ${{ vars.VITE_APP_VERSION }}
-        run: |
-          set -euo pipefail
-          if [ -z "$VITE_APP_VERSION" ]; then
-            echo "::error::Set the VITE_APP_VERSION GitHub Actions variable before deploying."
-            exit 1
-          fi
-          printf '%s' "$VITE_APP_VERSION" > .app-version
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
+      - name: Set application version
+        run: node scripts/version.mjs prepare
+
       - name: Install Node dependencies
         run: npm ci || (rm -f package-lock.json && npm install)
 
       - name: Build assets (Vite)
-        env:
-          VITE_APP_VERSION: ${{ vars.VITE_APP_VERSION }}
         run: npm run build
 
       - name: Build PDF renderer bundle
@@ -141,3 +130,17 @@ jobs:
             php artisan storage:link || true
             chmod -R ug+rwx storage bootstrap/cache || true
           '
+
+      - name: Update version badge
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/version.mjs badge
+          if git diff --quiet -- readme.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add readme.md
+          git commit -m "Update production version badge"
+          git push origin HEAD:prod

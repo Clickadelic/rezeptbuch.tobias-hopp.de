@@ -1,9 +1,10 @@
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
+import { execFileSync } from 'node:child_process';
 
 function validateVersion(version) {
     if (!version || !/^[0-9][0-9A-Za-z.+_-]*$/.test(version)) {
-        throw new Error('VITE_APP_VERSION must start with a digit and contain only letters, digits, dots, plus signs, underscores, or hyphens.');
+        throw new Error('APP_VERSION must start with a digit and contain only letters, digits, dots, plus signs, underscores, or hyphens.');
     }
 
     return version;
@@ -12,9 +13,13 @@ function validateVersion(version) {
 const command = process.argv[2];
 
 if (command === 'sync') {
-    const version = validateVersion(parseEnv(readFileSync('.env', 'utf8')).VITE_APP_VERSION);
+    const version = validateVersion(parseEnv(readFileSync('.env', 'utf8')).APP_VERSION);
     writeFileSync('VERSION', `${version}\n`);
     console.log(`Synced version ${version} to VERSION.`);
+} else if (command === 'install-hook') {
+    const hook = execFileSync('git', ['rev-parse', '--git-path', 'hooks/pre-commit'], { encoding: 'utf8' }).trim();
+    writeFileSync(hook, '#!/bin/sh\nset -e\ncd "$(git rev-parse --show-toplevel)"\nnode scripts/version.mjs sync\ngit add -- VERSION\n', { flag: 'wx', mode: 0o755 });
+    console.log(`Installed pre-commit hook at ${hook}.`);
 } else if (command === 'prepare') {
     const version = validateVersion(readFileSync('VERSION', 'utf8').trim());
     if (!process.env.GITHUB_ENV) {
@@ -33,5 +38,5 @@ if (command === 'sync') {
     const badge = `<!-- version-badge:start -->\n![Version](https://img.shields.io/badge/version-v${badgeVersion}-blue)\n<!-- version-badge:end -->`;
     writeFileSync('readme.md', readme.replace(marker, () => badge));
 } else {
-    throw new Error('Expected sync, prepare, or badge.');
+    throw new Error('Expected sync, install-hook, prepare, or badge.');
 }

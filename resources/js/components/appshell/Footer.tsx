@@ -1,5 +1,6 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import BackToTopButton from '@/components/appshell/BackToTopButton';
+import type { SharedPageProps } from '@/types';
 
 import { BiCategory } from 'react-icons/bi';
 import { BsChevronCompactRight } from 'react-icons/bs';
@@ -35,6 +36,8 @@ interface FooterProps {
  * adapts to different screen sizes using a grid layout.
  */
 export default function Footer({ className }: FooterProps) {
+    const { appVersion } = usePage<SharedPageProps>().props;
+
     const column1 = [
         {
             title: 'Start',
@@ -220,7 +223,7 @@ export default function Footer({ className }: FooterProps) {
                         </ul>
                     </div>
                     <div className="flex flex-row justify-center items-center pt-10">
-                        <ul className="text-sm mx-auto text-center flex flex-col gap-3">
+                        <ul className="text-sm mx-auto text-center flex gap-3">
                             <li className="inline-flex gap-1 cursor-default">
                                 Made with <FaRegHeart className="text-red-500 mt-0.5 mx-1" /> by{' '}
                                 <a
@@ -232,6 +235,11 @@ export default function Footer({ className }: FooterProps) {
                                     Tobias Hopp
                                 </a>
                             </li>
+                            {appVersion && (
+                                <li className="inline-flex gap-1 cursor-default">
+                                    Version: v{appVersion}
+                                </li>
+                            )}
                         </ul>
                     </div>
                 </footer>

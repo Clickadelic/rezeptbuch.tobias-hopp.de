@@ -33,6 +33,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'appVersion' => config('app.version'),
             'categories' => fn() => Category::select('id', 'name', 'slug')->get(),
             'drafts' => fn() => $request->user() ? $request->user()->recipes()->where('status', 'draft')->count() : [],
             'flash' => [

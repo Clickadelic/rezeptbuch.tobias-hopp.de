@@ -26,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiter();
+        if ($hotFile = config('app.vite_hot_file')) {
+            Vite::useHotFile($hotFile);
+        }
         Vite::prefetch(concurrency: 3);
     }
 

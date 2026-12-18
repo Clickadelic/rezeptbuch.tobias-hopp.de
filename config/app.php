@@ -15,6 +15,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'version' => env('APP_VERSION', env('VITE_APP_VERSION')),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
@@ -53,6 +55,8 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+
+    'vite_hot_file' => env('VITE_HOT_FILE'),
 
     /*
     |--------------------------------------------------------------------------

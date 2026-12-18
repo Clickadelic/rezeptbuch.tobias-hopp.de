@@ -9,6 +9,7 @@ export default defineConfig({
         laravel({
             input: 'resources/js/app.tsx',
             refresh: true,
+            ...(process.env.VITE_HOT_FILE && { hotFile: process.env.VITE_HOT_FILE }),
         }),
         react(),
         tailwindcss(),

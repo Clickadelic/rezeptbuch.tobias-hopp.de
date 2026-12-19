@@ -223,7 +223,7 @@ export default function Footer({ className }: FooterProps) {
                         </ul>
                     </div>
                     <div className="flex flex-row justify-center items-center pt-10">
-                        <ul className="text-sm mx-auto text-center flex flex-col md:items-center md:justify-centermd:flex-row gap-3">
+                        <ul className="text-sm mx-auto text-center flex flex-col items-center justify-centermd:flex-row gap-3">
                             <li className="inline-flex gap-1 cursor-default">
                                 Made with <FaRegHeart className="text-red-500 mt-0.5 mx-1" /> by{' '}
                                 <a

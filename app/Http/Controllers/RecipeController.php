@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -349,6 +351,57 @@ class RecipeController extends Controller
 			'message' => 'Status erfolgreich aktualisiert',
 			'status' => $recipe->status
 		]);
+	}
+
+	/**
+	 * Return published recipe suggestions for the header search.
+	 */
+	public function suggestions(Request $request): JsonResponse
+	{
+		$validated = $request->validate([
+			'search' => ['required', 'string', 'max:100'],
+		]);
+		$query = trim($validated['search']);
+
+		if (Str::length($query) < 3) {
+			return response()->json(['recipes' => []]);
+		}
+
+		$pattern = "%{$query}%";
+		$recipes = Recipe::query()
+			->select(['id', 'name', 'slug', 'punchline', 'description', 'category_id', 'created_at'])
+			->where('status', 'published')
+			->where(function (Builder $recipes) use ($pattern) {
+				$recipes
+					->where('name', 'LIKE', $pattern)
+					->orWhere('punchline', 'LIKE', $pattern)
+					->orWhere('description', 'LIKE', $pattern)
+					->orWhereHas('category', fn (Builder $category) => $category->where('name', 'LIKE', $pattern));
+			})
+			->with([
+				'category:id,name,slug',
+				'media:id,path',
+			])
+			->orderByRaw('CASE WHEN name LIKE ? THEN 0 ELSE 1 END', ["{$query}%"])
+			->orderByDesc('created_at')
+			->limit(6)
+			->get()
+			->map(function (Recipe $recipe) {
+				$image = $recipe->media->first(fn (Media $media) => $media->pivot->is_primary)
+					?? $recipe->media->first();
+
+				return [
+					'slug' => $recipe->slug,
+					'name' => $recipe->name,
+					'subtitle' => $recipe->punchline ?: $recipe->category?->name,
+					'image' => $image?->url,
+					'category' => $recipe->category
+						? ['id' => $recipe->category->id, 'name' => $recipe->category->name]
+						: null,
+				];
+			});
+
+		return response()->json(['recipes' => $recipes]);
 	}
 
 	/**

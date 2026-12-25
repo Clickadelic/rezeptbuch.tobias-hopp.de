@@ -10,7 +10,7 @@ import { GiCrystalBars } from 'react-icons/gi';
 import { cn } from '@/lib/utils';
 
 interface RecipeCardIconSwitchProps {
-    recipe: Recipe;
+    recipe: Pick<Recipe, 'category'>;
     iconColor?: string;
 }
 

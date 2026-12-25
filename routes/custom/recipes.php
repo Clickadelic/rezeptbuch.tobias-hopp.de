@@ -7,6 +7,7 @@ use App\Http\Controllers\CommentController;
 
 Route::prefix('/rezepte')->group(function () {
 	Route::get('/', [RecipeController::class, 'index'])->name('recipes.index');
+	Route::get('/suche/vorschlaege', [RecipeController::class, 'suggestions'])->name('recipes.suggestions');
 	Route::get('/neu', [RecipeController::class, 'create'])->middleware(['auth', 'verified'])->name('recipes.create');
 	Route::post('/', [RecipeController::class, 'store'])->middleware(['auth', 'verified'])->name('recipes.store');
 	Route::get('/{recipe}/edit', [RecipeController::class, 'edit'])->middleware(['auth', 'verified'])->name('recipes.edit');

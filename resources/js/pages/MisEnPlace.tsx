@@ -54,7 +54,7 @@ export default function MisEnPlace() {
                     </p>
                     <p>
                         Auch für Neulinge an der Bar oder der Küche hilft diese Philosopie eine
-                        Einarbeitung in die Arbeitsabläufe schneller zu gestalen und umzusetzen.
+                        Einarbeitung in die Arbeitsabläufe schneller zu gestalten und umzusetzen.
                     </p>
                 </div>
             </div>

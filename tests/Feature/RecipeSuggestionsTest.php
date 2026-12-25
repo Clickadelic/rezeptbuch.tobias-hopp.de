@@ -67,7 +67,7 @@ class RecipeSuggestionsTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_it_returns_matching_published_recipes_with_primary_image_and_category(): void
+    public function test_it_returns_unique_matching_published_recipes_with_primary_image_and_category(): void
     {
         $category = Category::forceCreate([
             'id' => 1,
@@ -81,6 +81,16 @@ class RecipeSuggestionsTest extends TestCase
             'slug' => 'zitronenkuchen',
             'punchline' => 'Frisch und fruchtig',
             'status' => 'published',
+            'created_at' => now()->subMinutes(2),
+        ]);
+        $duplicate = Recipe::create([
+            'user_id' => 1,
+            'category_id' => $category->id,
+            'name' => 'Zitronenkuchen',
+            'slug' => 'zitronenkuchen-kopie',
+            'punchline' => 'Frisch und fruchtig',
+            'status' => 'published',
+            'created_at' => now(),
         ]);
         $media = Media::create([
             'name' => 'Zitronenkuchen',
@@ -92,6 +102,7 @@ class RecipeSuggestionsTest extends TestCase
             'size' => 1024,
         ]);
         $recipe->media()->attach($media->id, ['is_primary' => true]);
+        $duplicate->media()->attach($media->id, ['is_primary' => true]);
         Recipe::create([
             'user_id' => 1,
             'category_id' => $category->id,
@@ -104,7 +115,7 @@ class RecipeSuggestionsTest extends TestCase
 
         $response->assertOk()
             ->assertJsonCount(1, 'recipes')
-            ->assertJsonPath('recipes.0.slug', 'zitronenkuchen')
+            ->assertJsonPath('recipes.0.name', 'Zitronenkuchen')
             ->assertJsonPath('recipes.0.subtitle', 'Frisch und fruchtig')
             ->assertJsonPath('recipes.0.image', asset('storage/recipes/zitronenkuchen.jpg'))
             ->assertJsonPath('recipes.0.category.id', $category->id)

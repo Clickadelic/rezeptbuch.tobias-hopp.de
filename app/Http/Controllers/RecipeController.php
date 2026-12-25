@@ -378,6 +378,38 @@ class RecipeController extends Controller
 					->orWhere('description', 'LIKE', $pattern)
 					->orWhereHas('category', fn (Builder $category) => $category->where('name', 'LIKE', $pattern));
 			})
+			->whereNotExists(function ($duplicates) {
+				$duplicates
+					->selectRaw('1')
+					->from('recipes as duplicate')
+					->where('duplicate.status', 'published')
+					->whereColumn('duplicate.id', '<>', 'recipes.id')
+					->whereColumn('duplicate.name', 'recipes.name')
+					->whereColumn('duplicate.category_id', 'recipes.category_id')
+					->where(function ($query) {
+						$query
+							->whereColumn('duplicate.punchline', 'recipes.punchline')
+							->orWhere(function ($query) {
+								$query->whereNull('duplicate.punchline')->whereNull('recipes.punchline');
+							});
+					})
+					->where(function ($query) {
+						$query
+							->whereColumn('duplicate.description', 'recipes.description')
+							->orWhere(function ($query) {
+								$query->whereNull('duplicate.description')->whereNull('recipes.description');
+							});
+					})
+					->where(function ($query) {
+						$query
+							->whereColumn('duplicate.created_at', '>', 'recipes.created_at')
+							->orWhere(function ($query) {
+								$query
+									->whereColumn('duplicate.created_at', 'recipes.created_at')
+									->whereColumn('duplicate.id', '>', 'recipes.id');
+							});
+					});
+			})
 			->with([
 				'category:id,name,slug',
 				'media:id,path',

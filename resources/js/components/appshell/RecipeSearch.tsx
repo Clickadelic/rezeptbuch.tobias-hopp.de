@@ -140,7 +140,8 @@ export default function RecipeSearch() {
 
             <div
                 className={cn(
-                    'relative shadow-sm lg:w-[28rem] z-20 bg-white/30 dark:bg-gray-800/30 flex flex-col gap-1 p-1 rounded mx-4 my-12 sm:my-20 md:my-28 lg:my-32 xl:my-40',
+                    'relative shadow-sm lg:w-[28rem] bg-white/30 dark:bg-gray-800/30 flex flex-col gap-1 p-1 rounded mx-4 my-12 sm:my-20 md:my-28 lg:my-32 xl:my-40',
+                    showDropdown ? 'z-[60]' : 'z-20',
                 )}
             >
                 <div ref={searchRef}>

@@ -39,7 +39,7 @@ export default function Recipes() {
                     className={cn(
                         'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('vorspeise')
-                            ? 'border-primary! text-primary'
+                            ? 'border-primary! text-primary!'
                             : '',
                     )}
                     href={route('recipes.byCategory', { category: 'vorspeise' })}
@@ -52,12 +52,12 @@ export default function Recipes() {
                     className={cn(
                         'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('hauptgericht')
-                            ? 'border-primary! text-primary'
+                            ? 'border-primary! text-primary!'
                             : '',
                     )}
                     href={route('recipes.byCategory', { category: 'hauptgericht' })}
                 >
-                    <PiCookingPot className="size-6 text-primary" />
+                    <PiCookingPot className="size-6 text-primary!" />
                     Hauptgerichte
                 </Link>
                 <Link
@@ -78,7 +78,7 @@ export default function Recipes() {
                     className={cn(
                         'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('cocktail')
-                            ? 'border-primary! text-primary'
+                            ? 'border-primary! text-primary!'
                             : '',
                     )}
                     href={route('recipes.byCategory', { category: 'cocktail' })}
@@ -91,7 +91,7 @@ export default function Recipes() {
                     className={cn(
                         'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('backen')
-                            ? 'border-primary! text-primary'
+                            ? 'border-primary! text-primary!'
                             : '',
                     )}
                     href={route('recipes.byCategory', { category: 'backen' })}
@@ -104,7 +104,7 @@ export default function Recipes() {
                     className={cn(
                         'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('snack')
-                            ? 'border-primary! text-primary'
+                            ? 'border-primary! text-primary!'
                             : '',
                     )}
                     href={route('recipes.byCategory', { category: 'snack' })}

@@ -44,7 +44,7 @@ export default function Impressum() {
                     <li>Deutschland</li>
                 </ul>
             </section>
-            <Seperator style="image" />
+            <Seperator style="image" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <section>
                 <h3 className="my-5 font-medium text-lg">Bildnachweise</h3>
                 <ul className="list-disc list-inside">
@@ -126,7 +126,7 @@ export default function Impressum() {
                     </li>
                 </ul>
             </section>
-            <Seperator />
+            <Seperator margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <section>
                 <h3 className="my-5 font-medium text-lg">
                     1. Hinweis zum Charakter dieses Angebots

@@ -1,7 +1,6 @@
 import NoSidebarsLayout from '@/layouts/NoSidebarsLayout';
 import { HiOutlineDotsVertical, HiOutlineDotsHorizontal } from 'react-icons/hi';
 import TitleBlock from '@/components/reusables/Blocks/TitleBlock';
-import Seperator from '@/components/reusables/Seperator';
 import imgSrc from '@images/svg/File-synchronization-bro.svg';
 import { MdOutlineInstallMobile } from 'react-icons/md';
 import { AiOutlineAppstoreAdd } from 'react-icons/ai';

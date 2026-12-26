@@ -1,12 +1,7 @@
-import { Link } from '@inertiajs/react';
-
 import SidebarLeftLayout from '@/layouts/SidebarLeftLayout';
-
 import ContactBlock from '@/components/reusables/Blocks/ContactBlock';
-import FaqAccordeon from '@/components/reusables/FaqAccordeon';
-import Seperator from '@/components/reusables/Seperator';
-
 import LegalSidebar from '@/components/sidebars/LegalSidebar';
+
 /**
  * The contact page of the application.
  * Contains a contact form, a contact block, and a faq accordeon.

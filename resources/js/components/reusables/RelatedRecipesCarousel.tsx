@@ -28,7 +28,7 @@ export default function RelatedRecipesCarousel({
 }: RelatedRecipesCarouselProps) {
     return (
         <>
-            <Seperator style="shuffle" />
+            <Seperator style="shuffle" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <div className={cn('flex flex-col gap-5 mb-12', className)}>
                 <h4 className="text-xl">Weiteres aus der Kategorie: {categoryName}</h4>
                 <Carousel

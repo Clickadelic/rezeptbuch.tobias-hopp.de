@@ -58,7 +58,7 @@ export default function MisEnPlace() {
                     </p>
                 </div>
             </div>
-            <Seperator />
+            <Seperator margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <p>
                 Die Philosophie von "Mis en place" ist somit nicht nur eine Frage der Organisation,
                 sondern auch ein Schlüssel zu effizientem Arbeiten und konstant hoher Qualität in

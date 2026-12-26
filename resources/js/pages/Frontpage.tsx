@@ -38,13 +38,13 @@ export default function Frontpage() {
             <WelcomeBlock className="mt-6" />
             <CategorySelectionBlock className="my-6 sm:my-10 md:my-16 lg:my-20" />
             <RecommendedRecipesBlock recipes={recommendedRecipes} />
-            <Seperator style="journal" />
+            <Seperator style="journal" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <AuthTeaserBlock />
-            <Seperator style="cocktail" />
+            <Seperator style="cocktail" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <RecommendedCocktailsBlock recipes={recommendedCocktails} />
-            <Seperator />
+            <Seperator margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <StatsBlock totalRecipeCount={totalRecipeCount} totalIngredientCount={totalIngredientCount} totalCommentCount={totalCommentCount} className="asd" />
-            <Seperator style="question-mark" />
+            <Seperator style="question-mark" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <FaqAccordeon isExtendet={false} />
         </FullWidthLayout>
     );

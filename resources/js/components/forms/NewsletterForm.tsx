@@ -51,7 +51,7 @@ export default function NewsletterForm() {
                 />
                 <InputError message={errors.email} className="mt-2" />
             </div>
-            <Button type="submit" className="w-full bg-primary text-gray-100 hover:bg-primary">
+            <Button type="submit" className="w-full bg-primary text-gray-100 hover:bg-primary" aria-label="Newsletter abonnieren">
                 Newsletter abonnieren
             </Button>
         </form>

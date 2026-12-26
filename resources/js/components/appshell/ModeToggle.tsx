@@ -30,6 +30,7 @@ export default function ModeToggle() {
                     variant="flat"
                     size="icon"
                     className="border border-transparent sm:border-primary hover:cursor-pointer hover:border-emerald-500 hover:text-emerald-500 dark:hover:text-emerald-500 dark:hover:border-emerald-500"
+					aria-label="Theme umschalten"
                 >
                     <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
                     <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />

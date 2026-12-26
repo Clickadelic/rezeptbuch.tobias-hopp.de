@@ -46,6 +46,7 @@ export default function CookieNotice() {
                         variant="default"
                         onClick={acceptCookies}
                         className="shrink-0"
+						aria-label="Cookies akzeptieren"
                     >
                         OK
                     </Button>

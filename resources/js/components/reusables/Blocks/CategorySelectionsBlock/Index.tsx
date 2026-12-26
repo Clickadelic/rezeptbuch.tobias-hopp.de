@@ -29,6 +29,7 @@ export default function CategorySelectionsBlock({ className }: CategorySelectiop
                         punchline="für den kleinen Hunger"
                         buttonText="Zu den Vorspeisen"
                         href={route('recipes.byCategory', { category: 'vorspeise' })}
+						aria-label="Zu den Vorspeisen"
                     />
                 </li>
                 <li>
@@ -38,6 +39,7 @@ export default function CategorySelectionsBlock({ className }: CategorySelectiop
                         punchline="für den großen Hunger"
                         buttonText="Zu den Hauptgerichten"
                         href={route('recipes.byCategory', { category: 'hauptgericht' })}
+						aria-label="Zu den Hauptgerichten"
                     />
                 </li>
                 <li>
@@ -47,6 +49,7 @@ export default function CategorySelectionsBlock({ className }: CategorySelectiop
                         punchline="für ein süßes Ende"
                         buttonText="Zum Nachtisch"
                         href={route('recipes.byCategory', { category: 'nachtisch' })}
+						aria-label="Zum Nachtisch"
                     />
                 </li>
                 <li>
@@ -56,6 +59,7 @@ export default function CategorySelectionsBlock({ className }: CategorySelectiop
                         punchline="für einen schönen Abend"
                         buttonText="Zu den Cocktails"
                         href={route('recipes.byCategory', { category: 'cocktail' })}
+						aria-label="Zu den Cocktails"
                     />
                 </li>
                 <li>
@@ -65,6 +69,7 @@ export default function CategorySelectionsBlock({ className }: CategorySelectiop
                         punchline="für eine gute Zeit"
                         buttonText="Zum Backen"
                         href={route('recipes.byCategory', { category: 'backen' })}
+						aria-label="Zum Backen"
                     />
                 </li>
                 <li>
@@ -74,6 +79,7 @@ export default function CategorySelectionsBlock({ className }: CategorySelectiop
                         punchline="für zwischendurch"
                         buttonText="Zu den Snacks"
                         href={route('recipes.byCategory', { category: 'snack' })}
+						aria-label="Zu den Snacks"
                     />
                 </li>
             </ul>

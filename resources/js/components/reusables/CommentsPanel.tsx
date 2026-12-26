@@ -31,7 +31,7 @@ export default function CommentsPanel({ comments, className }: CommentsPanelProp
                     <h4 className="text-gray-600 dark:text-gray-400 text-center mb-2">
                         Du hast noch keine Kommentare hinterlassen.
                     </h4>
-                    <Button asChild variant="primary" className="hover:bg-emerald-700">
+                    <Button asChild variant="primary" className="hover:bg-emerald-700" aria-label="Rezepte ansehen" title="Rezepte ansehen">
                         <Link href={route('recipes.index')} title="Erstelle ein Rezept">
                             <BsEye /> Rezepte ansehen
                         </Link>

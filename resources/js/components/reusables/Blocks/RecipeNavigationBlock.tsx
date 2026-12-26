@@ -18,6 +18,7 @@ export default function RecipeNavigationBlock({ recipe, className }: RecipeNavig
             <Link
                 href="/rezepte"
                 className="text-primary flex gap-2 hover:underline hover:text-primary hover:underline-offset-4"
+				aria-label="Zurück zur Rezeptübersicht" title="Zurück zur Rezeptübersicht"
             >
                 <IoReturnUpBack className="size-5" />
                 Zurück zur Rezeptübersicht

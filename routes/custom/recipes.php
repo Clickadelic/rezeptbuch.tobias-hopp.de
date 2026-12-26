@@ -40,4 +40,8 @@ Route::prefix('/rezepte')->group(function () {
 	// Print PDF
 	Route::get('/{recipe}/pdf', [RecipeController::class, 'pdf'])
 		->name('recipes.pdf');
+
+	// By User
+	Route::get('/benutzer/{user}', [RecipeController::class, 'byUser'])
+		->name('recipes.byUser');
 });

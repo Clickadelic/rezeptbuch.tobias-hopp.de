@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use Illuminate\Http\Request;
+use Illluminate\Http\Response;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
@@ -15,6 +16,7 @@ use App\Models\Recipe;
 use App\Models\Category;
 use App\Models\Ingredient;
 use App\Models\Media;
+use App\Models\User;
 use App\Http\Resources\RecipeResource;
 use App\Http\Requests\StoreRecipeRequest;
 use App\Services\RecipePdfService;
@@ -376,7 +378,7 @@ class RecipeController extends Controller
 					->where('name', 'LIKE', $pattern)
 					->orWhere('punchline', 'LIKE', $pattern)
 					->orWhere('description', 'LIKE', $pattern)
-					->orWhereHas('category', fn (Builder $category) => $category->where('name', 'LIKE', $pattern));
+					->orWhereHas('category', fn(Builder $category) => $category->where('name', 'LIKE', $pattern));
 			})
 			->whereNotExists(function ($duplicates) {
 				$duplicates
@@ -419,7 +421,7 @@ class RecipeController extends Controller
 			->limit(6)
 			->get()
 			->map(function (Recipe $recipe) {
-				$image = $recipe->media->first(fn (Media $media) => $media->pivot->is_primary)
+				$image = $recipe->media->first(fn(Media $media) => $media->pivot->is_primary)
 					?? $recipe->media->first();
 
 				return [
@@ -612,6 +614,34 @@ class RecipeController extends Controller
 			'Content-Type' => 'application/pdf',
 			'Content-Disposition' => 'inline; filename="' . Str::slug($recipe->name) . '.pdf"',
 			// 'Content-Disposition' => 'attachment; filename="' . Str::slug($recipe->name) . '.pdf"',
+		]);
+	}
+
+	/**
+	 * Recipe by user
+	 * @param User $user
+	 * @return \Inertia\Response
+	 */
+	public function byUser(User $user)
+	{
+		$recipes = $user->recipes()
+			->with([
+				'ingredients' => fn($q) => $q->withPivot(['quantity', 'unit']),
+				'media',
+				'category',
+				'user:id,name,avatar',
+			])
+			->withCount('comments')
+			->where('status', 'published')
+			->orderBy('created_at', 'desc')
+			->paginate(25);
+
+		$recipes->getCollection()->transform(function ($recipe) {
+			return (new RecipeResource($recipe))->toArray(request());
+		});
+
+		return Inertia::render('Recipes/Index', [
+			'recipes' => $recipes,
 		]);
 	}
 }

@@ -65,7 +65,7 @@ export default function Recipes() {
                     className={cn(
                         'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('nachtisch')
-                            ? 'border-primary! text-primary'
+                            ? 'border-primary! text-primary!'
                             : '',
                     )}
                     href={route('recipes.byCategory', { category: 'nachtisch' })}

@@ -51,6 +51,7 @@ export default function RecipeImageBlock({
                             type="button"
                             className="absolute inset-0 bg-transparent opacity-0 hover:opacity-100 transition ease-in-out z-30 cursor-pointer text-white"
                             title="Bild vergrößern"
+							aria-label="Bild vergrößern"
                         >
                             <GoZoomIn className="size-5 absolute bottom-7 right-7" />
                         </button>

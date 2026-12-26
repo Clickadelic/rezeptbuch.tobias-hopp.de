@@ -190,6 +190,7 @@ export default function MegaMenu({ icon, title, className, columns, featured }: 
                                                     <Link
                                                         href={featured.href}
                                                         className="group-hover:text-white flex justify-start"
+														aria-label={`Zum ${featured.label}`}
                                                     >
                                                         <div className="flex justify-start items-center gap-2 group-hover:text-white group-hover:border-primary">
                                                             <span className="flex gap-2 text-md font-medium group-hover:text-white">

@@ -71,6 +71,7 @@ export default function Modal({
                             className="rounded-full absolute top-2 right-2 size-[24px] py-4 hover:bg-emerald-700 dark:hover:bg-emerald-600 z-20"
                             variant="primary"
                             onClick={close}
+							aria-label="Schließen" title="Schließen"
                         >
                             <IoClose className="size-5" />
                         </Button>

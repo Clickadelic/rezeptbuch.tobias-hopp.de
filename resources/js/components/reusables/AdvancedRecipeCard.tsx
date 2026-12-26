@@ -67,7 +67,7 @@ export default function AdvancedRecipeCard({ recipe, className }: AdvancedRecipe
                 </CardDescription>
             </CardContent>
             <CardFooter className="px-4 pb-4">
-                <Button variant="primary" className="w-full group" asChild>
+                <Button variant="primary" className="w-full group" aria-label="Zum Rezept" title="Zum Rezept" asChild>
                     {recipe?.slug && (
                         <Link href={route('recipes.show', { recipe: recipe.slug })}>
                             Zum Rezept

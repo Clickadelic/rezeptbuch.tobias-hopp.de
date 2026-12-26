@@ -72,13 +72,6 @@ export default function UserCard({ user }: UserCardProps) {
                 <h3 className="text-xl text-gray-800 dark:text-gray-200">{user?.name}</h3>
                 <p className="text-sm text-muted-foreground">@{user?.name}</p>
 
-                {/* Rating
-                <div className="mt-2 flex items-center justify-center gap-1">
-                    <span className="text-sm text-card-foreground">4.9</span>
-                    <span className="text-sm text-card-foreground">/</span>
-                    <span className="text-sm text-muted-foreground">5.0</span>
-                </div> */}
-
                 {/* Specialties */}
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                     <Badge variant="primary" className="text-xs">

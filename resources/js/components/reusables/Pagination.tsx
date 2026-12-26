@@ -107,6 +107,7 @@ function PageLink({
                 onClick={() => link.url && onPageClick(link.url)}
                 className={cn(className, 'hover:cursor-pointer')}
                 dangerouslySetInnerHTML={{ __html: link.label }}
+				aria-label="Seite wechseln" title="Seite wechseln"
             />
         );
     }
@@ -116,6 +117,7 @@ function PageLink({
             href={link.url || '#'}
             className={className}
             dangerouslySetInnerHTML={{ __html: link.label }}
+			aria-label="Seite wechseln" title="Seite wechseln"
         />
     );
 }

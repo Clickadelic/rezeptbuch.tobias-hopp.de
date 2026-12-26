@@ -188,7 +188,7 @@ export default function RecipeSearch() {
                         <Button
                             type="submit"
                             className="bg-primary dark:bg-primary dark:text-gray-200 rounded border-none py-5.5 px-4"
-                            aria-label="Suchen"
+                            aria-label="Rezept suchen"
                         >
                             <RiSearchLine className="size-7" />
                         </Button>

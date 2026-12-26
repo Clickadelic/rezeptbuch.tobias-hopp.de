@@ -41,7 +41,7 @@ export default function IngredientPanel({
                     <h4 className="text-gray-600 dark:text-gray-400 text-center mb-2">
                         Du hast noch keine eigenen Zutaten angelegt.
                     </h4>
-                    <Button asChild variant="primary" className="hover:bg-emerald-700 mb-5">
+                    <Button asChild variant="primary" className="hover:bg-emerald-700 mb-5" aria-label="Zutat erstellen" title="Zutat erstellen">
                         <Link href={route('ingredients.create')} title="Erstelle eine Zutat">
                             <GoPlus /> Zutat erstellen
                         </Link>

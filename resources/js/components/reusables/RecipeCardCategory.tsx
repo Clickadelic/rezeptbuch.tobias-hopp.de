@@ -9,8 +9,10 @@ interface RecipeCardCategoryProps {
 }
 
 export default function RecipeCardCategory({ recipe, className }: RecipeCardCategoryProps) {
+	const categoryLink = `/rezepte/kategorie/${recipe?.category?.slug}`;
     return (
         <div className={cn('flex gap-2', className)}>
+			<a href={categoryLink} className="text-gray-800 dark:text-gray-200 flex gap-2 hover:text-gray-600 dark:hover:text-gray-400">
             {recipe && recipe.category && (
                 <span className="text-primary">
                     {CategoryIconMap[recipe.category.slug ?? ''] ?? (
@@ -18,9 +20,8 @@ export default function RecipeCardCategory({ recipe, className }: RecipeCardCate
                     )}
                 </span>
             )}
-            <span className="text-gray-800 dark:text-gray-200">
                 {recipe?.category?.name ?? 'Nicht kategorisiert'}
-            </span>
+            </a>
         </div>
     );
 }

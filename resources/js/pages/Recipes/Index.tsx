@@ -9,7 +9,8 @@ import { TbSalad } from 'react-icons/tb';
 import { PiCookingPot } from 'react-icons/pi';
 import { RiCake3Line } from 'react-icons/ri';
 import { LiaCocktailSolid } from 'react-icons/lia';
-import { GiCakeSlice, GiCrystalBars } from 'react-icons/gi';
+import { GiCakeSlice, GiCook, GiCrystalBars } from 'react-icons/gi';
+import { RiResetLeftFill } from "react-icons/ri";
 
 import { SharedPageProps } from '@/types';
 import { Recipe } from '@/types/Recipe';
@@ -83,11 +84,21 @@ export default function Recipes() {
 					Snacks
 				</Link>
 			</div>
+			<div className="w-full flex items-center justify-center mt-3">
+				<Link
+					title="Zur Kategorie Alle Rezepte"
+					className="gap-2 mt-5 flex text-center hover:cursor-pointer hover:border-primary hover:text-primary"
+					href={route('recipes.index')}
+				>
+					<RiResetLeftFill className="size-6 text-primary" />
+					Alle Rezepte
+			</Link>
+			</div>
 			<Seperator margin="my-2 sm:my-3 md:my-4 lg:my-5" />
 			{recipes && recipes.links && hasRecipes && (
                 <Pagination 
                     links={recipes.links} 
-                    className="mb-5" 
+                    className="mb-10" 
                 />
             )}
             {hasRecipes ? (

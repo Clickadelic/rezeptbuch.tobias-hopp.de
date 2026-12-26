@@ -96,6 +96,7 @@ export default function StarRating({
                             'focus:outline-none',
                             canVote ? 'hover:cursor-pointer' : 'cursor-not-allowed',
                         )}
+						aria-label="Bewerten"
                     >
                         <Star
                             className={cn(

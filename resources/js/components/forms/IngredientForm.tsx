@@ -125,7 +125,7 @@ export default function IngredientForm({ ingredient, className, onFinished }: In
             </div>
 
             <div className={cn('w-full flex', isEditing && 'items-end gap-2')}>
-                <Button variant="primary" className="w-full rounded" disabled={processing}>
+                <Button variant="primary" className="w-full rounded" disabled={processing} aria-label={isEditing ? "Zutat bearbeiten" : "Zutat hinzufügen"}>
                     {isEditing ? (
                         <>
                             <GoPencil className="size-4 mr-1" /> Bearbeiten

@@ -42,6 +42,7 @@ export function CircularMenu() {
                                 <Link
                                     className="rounded-full bg-primary hover:bg-primary/90 text-white p-3 hover:cursor-pointer shadow-lg"
                                     href={route('recipes.create')}
+									aria-label="Neues Rezept anlegen"
                                 >
                                     <BsJournalBookmark />
                                 </Link>
@@ -59,6 +60,7 @@ export function CircularMenu() {
                                 <Link
                                     className="rounded-full bg-primary hover:bg-primary/90 text-white p-3 hover:cursor-pointer shadow-lg"
                                     href={route('ingredients.index')}
+									aria-label="Neue Zutat anlegen"
                                 >
                                     <TbSalt />
                                 </Link>

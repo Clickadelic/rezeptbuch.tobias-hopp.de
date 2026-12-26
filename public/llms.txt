@@ -1,0 +1,13 @@
+# Rezeptbuch – Tobias Hopp
+
+> Eine Sammlung ausgewählter Rezepte
+  mit Zutaten und Zubereitungsanleitungen.
+
+## Kategorien
+- https://rezeptbuch.tobias-hopp.de/rezepte/kategorie
+
+## Rezepte
+- https://rezeptbuch.tobias-hopp.de/rezepte
+
+## Über das Projekt
+- https://rezeptbuch.tobias-hopp.de/faq

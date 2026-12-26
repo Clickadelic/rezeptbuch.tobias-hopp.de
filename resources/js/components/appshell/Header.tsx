@@ -93,6 +93,7 @@ export default function Header() {
                                     active={window.location.pathname.startsWith('/dashboard')}
                                     icon={<RiDashboardHorizontalLine className="size-4" />}
                                     className="relative bg-primary text-white hover:bg-emerald-600"
+									aria-label="Zum Dashboard"
                                 >
                                     Dashboard
                                 </NavButton>
@@ -104,6 +105,7 @@ export default function Header() {
                                                     type="button"
                                                     variant="flat"
                                                     className="text-gray-800 hover:text-primary dark:text-gray-200 text-base dark:hover:text-gray-400"
+													aria-label="Benutzer-Menü öffnen"
                                                 >
                                                     <Avatar url={auth?.user?.avatar} />
                                                     {auth.user?.name}
@@ -124,12 +126,12 @@ export default function Header() {
                                         </Dropdown.Trigger>
                                         <Dropdown.Content>
                                             {hasRole('admin') && (
-                                                <Dropdown.Link href="/admin" className="flex gap-2">
+                                                <Dropdown.Link href="/admin" className="flex gap-2" aria-label="Zum Admin-Bereich">
                                                     <MdOutlineAdminPanelSettings className="size-4 mt-1 text-primary" />
                                                     Admin
                                                 </Dropdown.Link>
                                             )}
-                                            <Dropdown.Link href="/profile" className="flex gap-2">
+                                            <Dropdown.Link href="/profile" className="flex gap-2" aria-label="Zum Profil">
                                                 <RiAccountPinBoxLine className="size-4 mt-1 text-primary" />
                                                 Profil
                                             </Dropdown.Link>
@@ -138,6 +140,7 @@ export default function Header() {
                                                 method="post"
                                                 as="button"
                                                 className="flex gap-2 hover:cursor-pointer"
+												aria-label="Ausloggen"
                                             >
                                                 <BiExit className="size-4 mt-1 text-primary" />
                                                 Log Out
@@ -152,12 +155,14 @@ export default function Header() {
                                     href="/register"
                                     className="border border-gray-800 text-gray-800 hover:text-gray-400 hover:border-gray-400 dark:text-gray-400 dark:border-gray-400 dark:hover:border-gray-600"
                                     icon={<FiCheckCircle className="asd" />}
+									aria-label="Zur Registrierung"
                                 >
                                     Registrieren
                                 </NavButton>
                                 <NavButton
                                     href="/login"
                                     className="bg-primary border border-primary text-white hover:text-gray-200 hover:border-gray-600 dark:text-white dark:border-primary dark:hover:border-primary"
+									aria-label="Zum Login"
                                     icon={<BsDoorOpen />}
                                 >
                                     Login
@@ -278,6 +283,7 @@ export default function Header() {
                                     href="/logout"
                                     className="flex gap-2"
                                     as="button"
+									aria-label="Ausloggen"
                                 >
                                     <RxExit className="size-4 mt-1" /> Log Out
                                 </ResponsiveNavLink>

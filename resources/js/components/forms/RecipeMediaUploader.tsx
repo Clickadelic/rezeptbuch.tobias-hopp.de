@@ -126,6 +126,7 @@ export function RecipeMediaUploader({
                 onClick={handleUpload}
                 disabled={loading || !file}
                 variant="primary"
+				aria-label="Bild hochladen"
                 className="w-full hover:cursor-pointer"
             >
                 {loading ? 'Lädt…' : 'Bild hochladen'}

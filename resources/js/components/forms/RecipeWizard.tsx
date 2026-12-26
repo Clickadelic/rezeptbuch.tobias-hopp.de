@@ -445,8 +445,7 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
                             variant="dangerOutline"
                             disabled={!canNextFromStep1}
                         >
-                            <Link href={route('recipes.index')}>
-                                <TbCancel className="mr-1" />
+                            <Link href={route('recipes.index')} aria-label="Abbrechen" title="Abbrechen">
                                 Abbrechen
                             </Link>
                         </Button>
@@ -456,6 +455,7 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
                             variant="primary"
                             onClick={() => handleStepChange(2)}
                             disabled={!canNextFromStep1}
+							aria-label="Weiter zum nächsten Schritt"
                         >
                             Weiter
                             <GoArrowRight className="ml-1" />
@@ -606,7 +606,7 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
                         </div>
                     </div>
                     <div className="flex justify-between gap-2 mt-8">
-                        <Button type="button" variant="primary" onClick={() => handleStepChange(1)}>
+                        <Button type="button" variant="primary" onClick={() => handleStepChange(1)} aria-label="Zum vorherigen Schritt" title="Zum vorherigen Schritt">
                             <GoArrowLeft className="ml-1" />
                             Zurück
                         </Button>
@@ -630,9 +630,12 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
 
                                 handleStepChange(3);
                             }}
+							aria-label="Zum nächsten Schritt"
+							title="Zum nächsten Schritt"
                         >
                             Weiter
                             <GoArrowRight className="ml-1" />
+                            
                         </Button>
                     </div>
                 </section>
@@ -690,6 +693,7 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
                                                 variant="destructive"
                                                 size="icon"
                                                 className="absolute top-1 right-1 bg-rose-700 hover:bg-rose-800 rounded"
+												aria-label="Bild löschen"
                                                 onClick={() => {
                                                     if (
                                                         !confirm('Möchtest du dieses Bild löschen?')
@@ -802,6 +806,7 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
                             type="button"
                             variant="primaryOutline"
                             onClick={() => handleStepChange(2)}
+							aria-label="Zum vorherigen Schritt"
                         >
                             <GoArrowLeft className="ml-1" />
                             Zurück
@@ -811,6 +816,7 @@ export default function RecipeWizard({ recipe, className }: RecipeWizardProps) {
                             variant="primary"
                             disabled={processing}
                             className="w-48"
+							aria-label={recipe ? "Rezept aktualisieren" : "Rezept erstellen"}
                         >
                             {recipe ? <SlRefresh /> : <GoPlus />}
                             {recipe ? 'Aktualisieren' : 'Erstellen'}

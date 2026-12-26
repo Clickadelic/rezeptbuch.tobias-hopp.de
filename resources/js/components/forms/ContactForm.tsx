@@ -71,7 +71,7 @@ export default function ContactForm({ className }: ContactFormProps) {
                 />
                 {errors.message && <p className="text-red-500">{errors.message}</p>}
             </div>
-            <Button type="submit" variant="primary" className="mt-4" disabled={processing}>
+            <Button type="submit" variant="primary" className="mt-4" disabled={processing} aria-label="Nachricht senden">
                 Nachricht Senden
             </Button>
         </form>

@@ -125,7 +125,7 @@ export default function Footer({ className }: FooterProps) {
             </p>
             <p className="text-sm mt-2">Jetzt für iOS und Android erhältlich.</p>
             <img src={appBro} className="w-52 mb-3 mx-auto" alt="App-Installation" />
-            <Button asChild className="w-56 mx-auto" variant="primary">
+            <Button asChild className="w-56 mx-auto" variant="primary" aria-label="Zur Installationsanleitung">
                 <Link href="/app-installation" className="flex gap-1">
                     <ArrowRight /> Zur Installationsanleitung
                 </Link>

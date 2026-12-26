@@ -48,6 +48,7 @@ export default function SimpleRecipeCard({ recipe, className }: SimpleRecipeCard
 								recipeId={recipe.id}
 								isFavorite={recipe.is_favorite}
 								className="absolute top-1 left-1 z-20"
+								aria-label="Zu Favoriten hinzufügen"
 							/>
 							<RecipeImageBlock recipe={recipe} />
 						</CardHeader>

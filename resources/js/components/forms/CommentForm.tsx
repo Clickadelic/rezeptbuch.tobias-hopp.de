@@ -85,7 +85,6 @@ export default function CommentForm({ recipeId, parentId, onCommentAdded }: Comm
                     disabled={loading}
                     title="Kommentar hinzufügen"
                     aria-label="Kommentar hinzufügen"
-                    className="asd"
                 >
                     {loading ? 'Senden...' : 'Kommentar hinzufügen'}
                 </Button>

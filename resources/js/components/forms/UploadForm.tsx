@@ -65,7 +65,7 @@ export default function UploadForm() {
             {success && <p className="text-green-600">{success}</p>}
             {error && <p className="text-red-600">{error}</p>}
 
-            <Button type="submit" disabled={loading}>
+            <Button type="submit" disabled={loading} aria-label="Datei hochladen" title="Datei hochladen">
                 {loading ? 'Lädt...' : 'Hochladen'}
             </Button>
         </form>

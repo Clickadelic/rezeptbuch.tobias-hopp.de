@@ -19,6 +19,7 @@ import Seperator from '@/components/reusables/Seperator';
 /**
  * Displays a list of all recipes in a grid layout using RecipeCard.
  * Data is fetched from Inertia page props in PagedData format.
+ * @return {JSX.Element} The recipes page component.
  */
 export default function Recipes() {
 

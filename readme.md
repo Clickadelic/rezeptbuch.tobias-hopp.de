@@ -1,9 +1,9 @@
 # Toby's Rezeptbuch
 
-<!-- app-version: 1.1.1 -->
+<!-- app-version: 1.2.0 -->
 <!-- version-badge:start -->
 
-![Version](https://img.shields.io/badge/version-v1.1.0-blue)
+![Version](https://img.shields.io/badge/version-v1.2.0-blue)
 
 <!-- version-badge:end -->
 

@@ -69,7 +69,7 @@ export default function CommentsDirectory({ recipeId }: CommentsDirectoryProps) 
 
     return (
         <>
-            <Seperator style="comment" />
+            <Seperator style="comment" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <div className="w-full max-w-4xl mx-auto flex flex-col gap-5">
                 <CommentForm recipeId={recipeId} onCommentAdded={handleCommentAdded} />
                 <div className="flex flex-col gap-2">

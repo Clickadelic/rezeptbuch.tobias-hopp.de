@@ -77,7 +77,7 @@ export default function Show({ recipe }: ShowRecipeProps) {
                 />
                 <SingleRecipeIngredientsTable recipe={recipe} />
                 <PreparationInstructions recipe={recipe} />
-                <Seperator style="question-mark" />
+                <Seperator style="question-mark" margin="my-6 sm:my-8 md:my-10 lg:my-12" />
                 <RecipeStarRating recipe={recipe} />
                 <CommentsDirectory recipeId={recipe.id!} />
                 <RelatedRecipesCarousel

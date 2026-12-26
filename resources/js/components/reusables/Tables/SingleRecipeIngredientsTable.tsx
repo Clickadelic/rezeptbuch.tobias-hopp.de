@@ -26,7 +26,7 @@ export default function SingleRecipeIngredientsTable({ recipe, className }: Ingr
 
     return (
         <>
-            <Seperator />
+            <Seperator margin="my-6 sm:my-8 md:my-10 lg:my-12" />
             <div className={cn('w-full md:w-[32rem] md:mx-auto', className)}>
                 <div className="w-full flex flex-col gap-2 justify-between items-center mb-10">
                     <div className="flex flex-col items-center justify-center gap-5 md:w-[22rem]">

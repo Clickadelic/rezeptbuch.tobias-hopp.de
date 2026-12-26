@@ -1,7 +1,5 @@
-import { Head } from '@inertiajs/react';
 import SidebarLeftLayout from '@/layouts/SidebarLeftLayout';
 import LegalSidebar from '@/components/sidebars/LegalSidebar';
-import Seperator from '@/components/reusables/Seperator';
 
 /**
  * Returns a SidebarLeftLayout component with a section containing text about equipment.

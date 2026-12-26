@@ -82,11 +82,11 @@ export default function Recipes() {
 					Snacks
 				</Link>
 			</div>
-			<Seperator margin="bg-rose-200 my-2" />
+			<Seperator margin="my-2 sm:my-3 md:my-4 lg:my-5" />
 			{recipes && recipes.links && hasRecipes && (
                 <Pagination 
                     links={recipes.links} 
-                    className="asd" 
+                    className="mb-5" 
                 />
             )}
             {hasRecipes ? (

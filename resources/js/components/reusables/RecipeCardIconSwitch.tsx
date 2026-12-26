@@ -16,7 +16,7 @@ interface RecipeCardIconSwitchProps {
 
 export default function RecipeCardIconSwitch({
     recipe,
-    iconColor = 'text-emerald-400',
+    iconColor = 'text-primary',
 }: RecipeCardIconSwitchProps) {
     let categoryIcon = (
         <BiDish

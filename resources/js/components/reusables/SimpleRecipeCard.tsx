@@ -65,7 +65,7 @@ export default function SimpleRecipeCard({ recipe, className }: SimpleRecipeCard
 								<Link 
 									href={route('recipes.show', { recipe: recipe.slug })} 
 									className="block group" 
-									title={recipe.name}
+									title={`Zum Rezept ${recipe.name}`}
 									aria-label={`Gehe zum Rezept ${recipe.name}`}
 								>
                                 	<RecipeCardPunchline recipe={recipe} className="transition-colors ease-in-out mt-2 text-gray-600 dark:text-gray-200 group-hover:text-primary" />

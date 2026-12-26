@@ -12,7 +12,7 @@ export default function RecipeCardCategory({ recipe, className }: RecipeCardCate
 	const categoryLink = `/rezepte/kategorie/${recipe?.category?.slug}`;
     return (
         <div className={cn('flex gap-2', className)}>
-			<a href={categoryLink} className="text-gray-800 dark:text-gray-200 flex gap-2 hover:text-gray-600 dark:hover:text-gray-400">
+			<a href={categoryLink} className="text-gray-800 dark:text-gray-200 flex gap-2 hover:text-primary" title={`Zur Kategorie ${recipe?.category?.name ?? 'Nicht kategorisiert'}`} aria-label={`Zur Kategorie ${recipe?.category?.name ?? 'Nicht kategorisiert'}`}>
             {recipe && recipe.category && (
                 <span className="text-primary">
                     {CategoryIconMap[recipe.category.slug ?? ''] ?? (

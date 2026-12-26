@@ -29,27 +29,29 @@ export default function SimpleRecipeCard({ recipe, className }: SimpleRecipeCard
     if(!recipe) return null
 
     return (
-        <li className={cn('group max-w-96 mb-5', className)}>
-            <Link 
-                href={route('recipes.show', { recipe: recipe.slug })} 
-                className="block" 
-                title={recipe.name}
-            >
+        <li className={cn('max-w-96 mb-5', className)}>
                 <Card className="relative overflow-hidden">
-                    <CardHeader
-                        className="relative flex flex-col items-center justify-center aspect-video overflow-hidden p-0 rounded-xl 
-                                    bg-gray-100 dark:bg-gray-700 text-gray-400 group-hover:text-primary 
-                                    border-2 border-transparent transition-colors duration-300 
-                                    group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:border-primary shadow-transparent hover:shadow-primary"
-                    >
-                        <FavoriteButton
-                            key={recipe.id}
-                            recipeId={recipe.id}
-                            isFavorite={recipe.is_favorite}
-                            className="absolute top-1 left-1 z-20"
-                        />
-                        <RecipeImageBlock recipe={recipe} />
-                    </CardHeader>
+					<Link 
+						href={route('recipes.show', { recipe: recipe.slug })} 
+						className="block group" 
+						title={`Zum Rezept ${recipe.name}`}
+						aria-label={`Gehe zum Rezept ${recipe.name}`}
+					>
+						<CardHeader
+							className="relative flex flex-col items-center justify-center aspect-video overflow-hidden p-0 rounded-xl 
+										bg-gray-100 dark:bg-gray-700 text-gray-400 group-hover:text-primary 
+										border-2 border-transparent transition-colors duration-300 
+										group-hover:bg-gray-200 dark:group-hover:bg-gray-700 group-hover:border-primary shadow-transparent hover:shadow-primary"
+						>
+							<FavoriteButton
+								key={recipe.id}
+								recipeId={recipe.id}
+								isFavorite={recipe.is_favorite}
+								className="absolute top-1 left-1 z-20"
+							/>
+							<RecipeImageBlock recipe={recipe} />
+						</CardHeader>
+					</Link>
                     <CardContent className="py-2 px-0 block text-lg font-medium transition-colors ease-in-out group-hover:text-primary leading-snug">
                         <div className="relative flex flex-row justify-between items-center gap-1 mb-5">
                             <div className="w-full grow px-2">
@@ -60,8 +62,15 @@ export default function SimpleRecipeCard({ recipe, className }: SimpleRecipeCard
                                         className="z-10"
                                     />
                                 </div>
-                                <RecipeCardPunchline recipe={recipe} className="transition-colors ease-in-out mt-2 text-gray-600 dark:text-gray-200 group-hover:text-primary" />
-                                <RecipeCardName recipe={recipe} className="transition-colors ease-in-out mt-2 text-gray-800 dark:text-gray-200 group-hover:text-primary" />
+								<Link 
+									href={route('recipes.show', { recipe: recipe.slug })} 
+									className="block group" 
+									title={recipe.name}
+									aria-label={`Gehe zum Rezept ${recipe.name}`}
+								>
+                                	<RecipeCardPunchline recipe={recipe} className="transition-colors ease-in-out mt-2 text-gray-600 dark:text-gray-200 group-hover:text-primary" />
+                                	<RecipeCardName recipe={recipe} className="transition-colors ease-in-out mt-2 text-gray-800 dark:text-gray-200 group-hover:text-primary" />
+								</Link>	
                             </div>
                         </div>
                         <div className="flex flex-row items-center justify-between space-x-2 px-2 mb-2 text-sm">
@@ -74,7 +83,6 @@ export default function SimpleRecipeCard({ recipe, className }: SimpleRecipeCard
                         </div>
                     </CardContent>
                 </Card>
-            </Link>
         </li>
     );
 }

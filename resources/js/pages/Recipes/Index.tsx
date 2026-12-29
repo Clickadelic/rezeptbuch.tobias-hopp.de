@@ -37,7 +37,7 @@ export default function Recipes() {
                 <Link
                     title="Zur Kategorie Vorspeisen"
                     className={cn(
-                        'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
+                        'w-full text-gray-800 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('vorspeise')
                             ? 'border-primary! text-primary!'
                             : '',
@@ -50,7 +50,7 @@ export default function Recipes() {
                 <Link
                     title="Zur Kategorie Hauptgerichte"
                     className={cn(
-                        'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
+                        'w-full text-gray-800 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('hauptgericht')
                             ? 'border-primary! text-primary!'
                             : '',
@@ -63,7 +63,7 @@ export default function Recipes() {
                 <Link
                     title="Zur Kategorie Nachtisch"
                     className={cn(
-                        'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
+                        'w-full text-gray-800 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('nachtisch')
                             ? 'border-primary! text-primary!'
                             : '',
@@ -76,7 +76,7 @@ export default function Recipes() {
                 <Link
                     title="Zur Kategorie Cocktails"
                     className={cn(
-                        'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
+                        'w-full text-gray-800 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('cocktail')
                             ? 'border-primary! text-primary!'
                             : '',
@@ -89,7 +89,7 @@ export default function Recipes() {
                 <Link
                     title="Zur Kategorie Backen"
                     className={cn(
-                        'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
+                        'w-full text-gray-800 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('backen')
                             ? 'border-primary! text-primary!'
                             : '',
@@ -102,7 +102,7 @@ export default function Recipes() {
                 <Link
                     title="Zur Kategorie Snacks"
                     className={cn(
-                        'w-full text-gray-400 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
+                        'w-full text-gray-800 dark:text-white gap-2 cursor-default flex flex-col bg-gray-100 dark:bg-gray-900 rounded-lg border border-x-transparent border-t-transparent border-b-gray-200 dark:border-b-gray-700 justify-center items-center p-3 hover:cursor-pointer hover:border-primary hover:text-primary',
                         window.location.href.includes('snack')
                             ? 'border-primary! text-primary!'
                             : '',

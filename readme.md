@@ -3,7 +3,7 @@
 <!-- app-version: 1.2.1 -->
 <!-- version-badge:start -->
 
-![Version](https://img.shields.io/badge/version-v1.2.0-blue)
+![Version](https://img.shields.io/badge/version-v1.2.1-blue)
 
 <!-- version-badge:end -->
 

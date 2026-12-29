@@ -152,6 +152,7 @@ export default function RecipeSearch() {
                         role="search"
                         className="flex flex-row justify-end items-center bg-white dark:bg-gray-800 p-1 rounded gap-1"
                     >
+						<label htmlFor="search" className="sr-only">Rezepte suchen</label>
                         <input
                             type="search"
                             name="search"

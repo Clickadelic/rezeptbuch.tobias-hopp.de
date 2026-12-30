@@ -22,7 +22,7 @@
 
 <body class="font-sans antialiased bg-white dark:bg-slate-800">
     @inertia
-    <script defer src="https://analytics.tobias-hopp.de/tracker.js"></script>
+    <script defer src="https://analytics.tobias-hopp.de/assets/js/tracker.js"></script>
 </body>
 
 </html>
